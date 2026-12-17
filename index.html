@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm bánh kem tặng bạn</title>
+<meta name="claude:search" content="An interactive cake builder in Vietnamese: stack sponge layers and fillings, choose a frosting and colour, add fruit, drips, piped borders and candles, then wrap the cake as a gift link. The recipient sees the illustrated cake on a stand, opens a folded handwritten card, slices it, looks at the labelled cross-section, blows out the candles and opens the full scaled recipe. Pastel strawberry-pink style, like a make-a-gift food toy or cake designer.">
+<meta name="description" content="Xếp cốt, nhân, kem phủ và trang trí một chiếc bánh kem rồi gửi tặng bằng một đường link. Người nhận mở thiệp, cắt bánh, thổi nến và xem luôn công thức.">
+<meta property="og:title" content="Làm bánh kem tặng bạn">
+<meta property="og:description" content="Ai đó vừa làm cho bạn một chiếc bánh kem. Mở thiệp, cắt bánh, thổi nến và xem công thức.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7c4d2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='14' width='22' height='13' rx='3' fill='%23c2185b'/%3E%3Crect x='5' y='18' width='22' height='3' fill='%23fff' opacity='.8'/%3E%3Crect x='15' y='6' width='2.5' height='8' rx='1' fill='%23ffd66b'/%3E%3Cpath d='M16.2 1.5c2 2.2 2 4 0 4.6-2-.6-2-2.4 0-4.6z' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&family=Patrick+Hand&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1112);--ink:light-dark(#3b1d1b,#f7e9e5);--mute:light-dark(#8b6b67,#c4a8a3);--line:light-dark(#f1dfe2,#3b2829);
+--stage:light-dark(#f7c4d2,#3a1a26);--dot:light-dark(rgba(255,255,255,.45),rgba(255,160,200,.07));--sink:light-dark(#4b1e2b,#fde6ee);
+--acc:light-dark(#c2185b,#ff7fae);--onacc:light-dark(#ffffff,#2b0b17);--tile:light-dark(#fff7f9,#231617);--sel:light-dark(#fde2ec,#46202f);
+--spot:light-dark(#ffffff,#8a3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.05;margin:0}
+.hand{font-family:"Patrick Hand","Be Vietnam Pro",cursive}
+
+/* stage */
+.stage,#gift{background-color:var(--stage);background-image:radial-gradient(var(--dot) 2px,transparent 2.6px),radial-gradient(var(--dot) 1.4px,transparent 2px);background-size:46px 46px,46px 46px;background-position:0 0,23px 23px;color:var(--sink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 18px}
+.brand{display:flex;align-items:center;gap:8px;font:700 19px/1 "Baloo 2",sans-serif;color:var(--sink)}
+.brand svg{width:28px;height:28px}
+.snd{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-items:center;color:var(--sink)}
+.snd svg{width:20px;height:20px}
+.art{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;padding:0 12px}
+.art svg{width:100%;height:100%;max-width:760px;max-height:100%;overflow:visible}
+svg.sc{color:var(--sink)}
+.cap{margin:2px 0 0;padding:0 20px;text-align:center;font-size:21px;line-height:1.3;max-width:720px}
+.hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;padding:4px 12px 14px}
+.hlinks button{background:none;border:0;font:20px/1.2 "Patrick Hand",cursive;color:var(--sink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding:10px 8px;min-height:44px}
+.hlinks button:hover{color:var(--acc)}
+.cake,.drink,.tent,.faces{cursor:pointer}
+.ghost path,.ghost ellipse{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 6;opacity:.55}
+.lbls{color:var(--sink)}.lbls path{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}.lbls circle{fill:currentColor}
+.lbls text{fill:currentColor;font:600 13px "Be Vietnam Pro",sans-serif}
+.cardt{font:15px "Patrick Hand",cursive;fill:#6d2f3c;text-anchor:middle}
+.pipe{font-family:"Patrick Hand",cursive;text-anchor:middle;dominant-baseline:middle}
+.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.bump{animation:bump .45s ease-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bump{35%{transform:scale(1.02,.95)}}
+.flame{animation:fl .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl{to{transform:scale(.86,1.1) rotate(4deg)}}
+.glow{animation:gl 1.2s ease-in-out infinite alternate}
+@keyframes gl{to{opacity:.55}}
+.smoke{animation:sm 2.4s ease-out forwards}
+@keyframes sm{from{opacity:.8}to{opacity:0;transform:translateY(-26px)}}
+
+/* maker layout */
+#maker{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,460px);min-height:100vh}
+#maker .stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center}
+.panel{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg)}
+.ph{padding:26px 22px 8px}
+.ph h1{font-size:40px;font-weight:800;color:var(--ink)}
+.ph p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.step{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step h2{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700}
+.step h2 b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px/1 "Be Vietnam Pro",sans-serif;flex:none}
+.sum{margin-left:auto;font:500 14px "Be Vietnam Pro",sans-serif;color:var(--mute);text-align:right}
+.step h3{font:600 14px/1.3 "Be Vietnam Pro",sans-serif;color:var(--mute);margin:18px 0 8px}
+.hint{margin:8px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 10px 11px;border-radius:14px;border:1.5px solid var(--line);background:var(--tile);text-align:left;min-height:86px}
+.tile:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.tile:active{transform:scale(.97)}
+.tile[aria-pressed=true]{border-color:var(--acc);background:var(--sel);box-shadow:inset 0 0 0 1px var(--acc)}
+.tile b{font-weight:600;font-size:14.5px;line-height:1.25;margin-top:6px}
+.tile small{font-size:13px;color:var(--mute);line-height:1.3}
+.sw{display:block;width:40px;height:24px;border-radius:7px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw.sp{background:radial-gradient(circle at 30% 35%,var(--d) 1.3px,transparent 1.8px) 0 0/9px 8px,var(--c)}
+.sw.dot{width:26px;height:26px;border-radius:50%}
+.sw.none{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px);box-shadow:inset 0 0 0 1.5px var(--line)}
+.sw.bits{background:radial-gradient(circle,var(--b) 2.4px,transparent 2.9px) 0 0/12px 10px,var(--c)}
+.ic{width:46px;height:30px}.ic.wide{width:74px;height:26px}
+.stack{margin-top:18px;padding:14px;border-radius:16px;background:var(--tile);border:1.5px dashed var(--line)}
+.stack h3{margin:0 0 8px}
+.stack ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.stack li{display:flex;align-items:center;gap:10px;font-size:15px}
+.stack li .sw{width:30px;height:16px;border-radius:5px;flex:none}
+.stack li span{flex:1}
+.stack li.empty{color:var(--mute);font-size:14.5px}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;font-size:20px;line-height:1;color:var(--mute)}
+.x:hover{background:var(--sel);color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--acc)}
+.swrow{display:flex;flex-wrap:wrap;gap:6px}
+.swb{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px 4px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.swb i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.swb[aria-pressed=true]{border-color:var(--acc);background:var(--sel)}
+.swb:disabled{opacity:.4;cursor:not-allowed}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{width:44px;height:42px;border:0;background:var(--tile);font-size:22px}
+.stepper output{min-width:40px;text-align:center;font-weight:600;font-size:17px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px;align-items:end}
+label{display:grid;gap:5px;font-size:14px;font-weight:500;color:var(--mute)}
+input,textarea{font:16px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--tile);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea{resize:vertical;min-height:86px;font-family:"Patrick Hand",cursive;font-size:19px}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.cnt{justify-self:end;font-size:13px}
+.foot{position:sticky;bottom:0;margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px 22px;background:var(--bg);border-top:1px solid var(--line);z-index:3}
+.foot span{flex:1;font-size:14px;color:var(--mute);line-height:1.35}
+.go{min-height:50px;padding:10px 20px;border-radius:14px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:16px;white-space:nowrap}
+.go:disabled{opacity:.45;cursor:not-allowed}
+
+/* gift */
+#gift{min-height:100vh;display:flex;flex-direction:column;align-items:center}
+#gift .art{height:min(64vh,580px);flex:none}
+.again{margin:4px 0 28px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--sink);color:var(--stage);font-weight:600}
+.made{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 24px));background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 12px 40px rgba(60,10,30,.25);z-index:5}
+.made p{margin:0;font-size:15px}
+.made .row{margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--sink);color:var(--stage);padding:10px 18px;border-radius:999px;font:19px/1.3 "Patrick Hand",cursive;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* dialogs */
+dialog{border:0;padding:0;max-width:none}
+dialog::backdrop{background:rgba(45,10,25,.74);backdrop-filter:blur(3px)}
+.card{background:transparent;width:min(720px,96vw);overflow:visible}
+.bkw{--w:min(290px,42vw);padding:16px 0 4px;animation:pop .5s cubic-bezier(.2,1.2,.4,1);transition:padding .9s cubic-bezier(.3,.8,.3,1)}
+@keyframes pop{from{transform:scale(.8) rotate(-5deg);opacity:0}}
+.book{position:relative;width:var(--w);aspect-ratio:3/4;margin:0 auto;perspective:1600px;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.bkw.open .book{transform:translateX(50%)}
+.pg,.front,.back{position:absolute;inset:0;border-radius:3px 12px 12px 3px;box-shadow:0 22px 46px rgba(40,10,20,.35)}
+.pg,.back{background:#fbf5ec;background-image:repeating-linear-gradient(0deg,rgba(150,110,80,.04) 0 2px,transparent 2px 5px),radial-gradient(circle at 80% 10%,#fff 0,transparent 60%);color:#3b2320}
+.pg{display:flex;flex-direction:column;padding:calc(var(--w)*.1)}
+.pg p{margin:0;font-family:"Patrick Hand",cursive}
+.pg .to{font-size:calc(var(--w)*.075);color:#7a4b45}
+.pg .note{flex:1;font-size:calc(var(--w)*.085);line-height:1.25;margin:.5em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pg .from{font-size:calc(var(--w)*.075);text-align:right;color:#7a4b45}
+.cover{position:absolute;inset:0;z-index:2;padding:0;border:0;background:none;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.bkw.open .cover{transform:rotateY(-180deg)}
+.front,.back{display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{gap:calc(var(--w)*.05);background-color:#c2185b;background-image:radial-gradient(rgba(255,255,255,.2) 2px,transparent 2.6px);background-size:20px 20px;color:#fff;border-left:5px solid #9c1149}
+.front svg{width:32%;height:auto}
+.front .lb{max-width:84%;padding:.35em .8em;border-radius:10px;background:#fbf5ec;color:#6d2f3c;font:calc(var(--w)*.095)/1.15 "Patrick Hand",cursive;transform:rotate(-3deg);box-shadow:0 4px 10px rgba(0,0,0,.2);overflow-wrap:anywhere}
+.front .tp{font:calc(var(--w)*.065)/1.2 "Patrick Hand",cursive;opacity:.92}
+.back{transform:rotateY(180deg);border-radius:12px 3px 3px 12px;padding:8%;gap:4px}
+.back svg{width:100%;height:auto}
+.back .bt{font:calc(var(--w)*.07)/1.2 "Patrick Hand",cursive;color:#7a4b45;text-align:center}
+.card .hlinks{padding-top:10px}
+.card .hlinks button{color:#fff}
+.sheet{width:min(860px,94vw);max-height:90vh;border-radius:20px;background:var(--bg);color:var(--ink);overflow:auto}
+.sheet header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.sheet h2{font-size:28px}
+#rBody{padding:4px 22px 26px}
+.rhead{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:start;margin:18px 0 6px}
+.sect{display:flex;flex-direction:column;border-radius:12px 12px 6px 6px;overflow:hidden;box-shadow:0 8px 18px rgba(60,20,30,.15)}
+.sect i{display:flex;align-items:center;padding:0 9px;font:600 13px/1.1 "Be Vietnam Pro",sans-serif;font-style:normal;min-height:18px}
+.rmeta{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.rsec{border-top:1px solid var(--line);padding:18px 0 6px}
+.rsec h3{font-size:22px;font-weight:700}
+.rm{margin:4px 0 10px;color:var(--mute);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:22px}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+ol.stp{margin:0;padding-left:22px}
+ol.stp li{margin:0 0 8px;font-size:15px}
+ol.stp li::marker{color:var(--acc);font-weight:700}
+.plan{margin:8px 0 0;padding-left:18px}.plan li{margin-bottom:6px;font-size:15px}
+.fine{margin:18px 0 0;font-size:13.5px;color:var(--mute)}
+.bad{color:var(--acc);font-size:14px}
+
+@media(max-width:860px){
+ #maker{grid-template-columns:minmax(0,1fr)}
+ #maker .stage{height:50vh;min-height:320px;z-index:4;box-shadow:0 6px 18px rgba(60,10,30,.12)}
+ #maker .stage .top{padding:8px 12px}
+ #maker .cap{font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #maker .hlinks{padding-bottom:6px}#maker .hlinks button{font-size:18px;padding:6px 8px}
+ .panel{border-left:0}
+ .ph h1{font-size:32px}
+}
+@media(max-width:640px){
+ .bkw{--w:min(340px,86vw)}.book{aspect-ratio:4/3}
+ .bkw.open{padding-top:calc(var(--w)*.75 + 16px)}.bkw.open .book{transform:none}
+ .cover{transform-origin:center top}.bkw.open .cover{transform:rotateX(180deg)}
+ .pg,.front{border-radius:3px 3px 12px 12px}.front{border-left:0;border-top:5px solid #9c1149}
+ .back{transform:rotateX(180deg);border-radius:12px 12px 3px 3px;flex-direction:row;padding:5%}.back svg{width:62%}.back .bt{flex:1}
+ .pg .note{font-size:calc(var(--w)*.066)}.pg .to,.pg .from{font-size:calc(var(--w)*.058)}.pg{padding:calc(var(--w)*.07)}.front svg{width:20%}
+}
+@media(max-width:640px){#gift .art{height:auto;padding:24px 4px 0}#gift .art svg{height:auto}.cols,.rhead{grid-template-columns:minmax(0,1fr)}.rhead .sect{max-width:220px}.cap{font-size:19px}.hlinks button{font-size:18px}.foot{padding:10px 14px}.go{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="defs"></defs></svg>
+
+<div id="maker">
+  <section class="stage" aria-label="Chiếc bánh đang làm">
+    <div class="top">
+      <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="13" rx="3" fill="#c2185b"/><rect x="5" y="18" width="22" height="3" fill="#fff" opacity=".8"/><rect x="15" y="6" width="2.5" height="8" rx="1" fill="#ffd66b"/><path d="M16.2 1.5c2 2.2 2 4 0 4.6-2-.6-2-2.4 0-4.6z" fill="#ff8a3d"/></svg>Bánh kem tặng bạn</span>
+      <button class="snd" data-a="sound" type="button"></button>
+    </div>
+    <div class="art"><svg id="scene" class="sc" viewBox="0 0 460 420" role="img" aria-label="Hình chiếc bánh kem bạn đang làm"></svg></div>
+    <p class="hand cap" id="cap"></p>
+    <nav class="hlinks"><button type="button" data-a="inside" id="insBtn">nhìn bên trong</button><button type="button" data-a="recipe">xem công thức</button></nav>
+  </section>
+
+  <aside class="panel" id="panel">
+    <header class="ph">
+      <h1>Làm một chiếc bánh kem</h1>
+      <p>Xếp cốt và nhân từng lớp, chọn kem phủ, trang trí rồi gói thành một đường link. Người nhận sẽ đọc thiệp, cắt bánh, thổi nến và có luôn công thức để tự làm.</p>
+    </header>
+
+    <section class="step">
+      <h2><b>1</b>Cốt bánh và nhân<span class="sum" id="sum1"></span></h2>
+      <p class="hint">Chạm để xếp từng lớp từ dưới lên: cốt, nhân, cốt, nhân…</p>
+      <h3>Bắt đầu từ một mẫu tiệm hay làm</h3>
+      <div class="chips" id="presets"></div>
+      <h3>Cốt bánh</h3>
+      <div class="tiles" id="spT"></div>
+      <h3>Nhân giữa các lớp</h3>
+      <div class="tiles" id="fiT"></div>
+      <div class="stack">
+        <h3>Bánh của bạn, từ trên xuống</h3>
+        <ol id="stackL"></ol>
+        <div class="row"><button type="button" class="btn ghost" data-a="undo">Bỏ lớp trên cùng</button><button type="button" class="btn ghost" data-a="clear">Xếp lại từ đầu</button></div>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><b>2</b>Kem phủ<span class="sum" id="sum2"></span></h2>
+      <div class="tiles" id="frT" style="margin-top:14px"></div>
+      <h3>Màu kem</h3>
+      <div class="swrow" id="tiT"></div>
+    </section>
+
+    <section class="step">
+      <h2><b>3</b>Trang trí<span class="sum" id="sum3"></span></h2>
+      <div class="tiles" id="deT" style="margin-top:14px"></div>
+      <div class="f2" style="margin-top:16px">
+        <div><h3 style="margin-top:0">Nến</h3><div class="stepper"><button type="button" data-a="cand" data-v="-1" aria-label="Bớt một cây nến">−</button><output id="candN">0</output><button type="button" data-a="cand" data-v="1" aria-label="Thêm một cây nến">+</button></div></div>
+        <label for="cakeText">Chữ trên mặt bánh<input id="cakeText" maxlength="18" placeholder="Ví dụ: Mừng sinh nhật" autocomplete="off"></label>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><b>4</b>Đế bánh và đồ uống<span class="sum" id="sum4"></span></h2>
+      <h3>Đặt lên</h3>
+      <div class="tiles" id="stT"></div>
+      <h3>Uống kèm</h3>
+      <div class="tiles" id="drT"></div>
+    </section>
+
+    <section class="step">
+      <h2><b>5</b>Tặng ai<span class="sum" id="sum5"></span></h2>
+      <div class="f2" style="margin-top:14px">
+        <label for="toName">Gửi tới<input id="toName" maxlength="30" placeholder="Tên người nhận" autocomplete="off"></label>
+        <label for="fromName">Từ<input id="fromName" maxlength="30" placeholder="Tên của bạn" autocomplete="off"></label>
+      </div>
+      <label for="noteT" style="margin-top:12px">Lời chúc viết trên thiệp<textarea id="noteT" maxlength="120" placeholder="Chúc bạn tuổi mới thật nhiều niềm vui…"></textarea><span class="cnt" id="noteC">0/120</span></label>
+    </section>
+
+    <footer class="foot"><span id="info"></span><button type="button" class="go" data-a="make" id="makeBtn">Gói bánh, tạo link</button></footer>
+  </aside>
+</div>
+
+<div id="gift" hidden>
+  <div class="made" id="made" hidden>
+    <p><b>Bánh đã gói xong.</b> <span id="madeTxt"></span></p>
+    <div class="row"><button type="button" class="btn" data-a="copylink" id="copyLink">Chép link</button><button type="button" class="btn ghost" data-a="edit">Sửa tiếp</button><button type="button" class="btn ghost" data-a="close-made">Ẩn</button></div>
+  </div>
+  <div class="top">
+    <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="13" rx="3" fill="#c2185b"/><rect x="5" y="18" width="22" height="3" fill="#fff" opacity=".8"/><rect x="15" y="6" width="2.5" height="8" rx="1" fill="#ffd66b"/><path d="M16.2 1.5c2 2.2 2 4 0 4.6-2-.6-2-2.4 0-4.6z" fill="#ff8a3d"/></svg>Bánh kem tặng bạn</span>
+    <button class="snd" data-a="sound" type="button"></button>
+  </div>
+  <div class="art"><svg id="gscene" class="sc" viewBox="0 0 460 420" role="img" aria-label="Chiếc bánh kem được tặng"></svg></div>
+  <p class="hand cap" id="gcap"></p>
+  <nav class="hlinks" id="glinks"></nav>
+  <button type="button" class="again" data-a="again">Làm một chiếc bánh tặng lại</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="cardD" class="card" aria-label="Thiệp">
+  <div class="bkw" id="bkw">
+    <div class="book">
+      <div class="pg" id="cIn" aria-hidden="true"><p class="to" id="cTo"></p><p class="note" id="cNote"></p><p class="from" id="cFrom"></p></div>
+      <button type="button" class="cover" data-a="open-card" id="cCov" aria-label="Mở thiệp">
+        <span class="front"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="13" rx="3" fill="#fff"/><rect x="5" y="18" width="22" height="3" fill="#f7c4d2"/><rect x="15" y="6" width="2.5" height="8" rx="1" fill="#ffd66b"/><path d="M16.2 1.5c2 2.2 2 4 0 4.6-2-.6-2-2.4 0-4.6z" fill="#ffb347"/></svg><span class="lb" id="cCover"></span><span class="tp">chạm để mở thiệp</span></span>
+        <span class="back"><svg id="cMini" viewBox="40 60 380 330" aria-hidden="true"></svg><span class="bt" id="cLeft"></span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="hlinks"><button type="button" data-a="open-card" id="cardBtn">mở thiệp</button><button type="button" data-a="close-card">cất thiệp</button></nav>
+</dialog>
+
+<dialog id="recD" class="sheet" aria-labelledby="rT">
+  <header><h2 id="rT">Công thức</h2><div class="row" style="margin:0"><button type="button" class="btn" data-a="copy-rec">Chép công thức</button><button type="button" class="btn ghost" data-a="close-rec">Đóng</button></div></header>
+  <div id="rBody"></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const r1=n=>Math.round(n*10)/10;
+const by=a=>Object.fromEntries(a.map(x=>[x.id,x]));
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- Dữ liệu: cốt bánh (khuôn tròn 18 cm) ---------- */
+const SP=[
+ {id:'va',n:'Vani',lb:'Cốt vani',c:'#f3d48c',d:'#d8ab5c',note:'Chiffon mềm ẩm',liq:'sữa, vani',r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách riêng lòng đỏ và lòng trắng'],[20,'g','đường (cho lòng đỏ)'],[40,'ml','dầu ăn không mùi'],[50,'ml','sữa tươi không đường'],[70,'g','bột mì số 8 (bột bánh)'],[1,'thìa cà phê','chiết xuất vani'],[50,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh']]}},
+ {id:'so',n:'Socola',lb:'Cốt socola',c:'#5d3524',d:'#3a1f14',note:'Chiffon cacao đậm',liq:'phần cacao đã hòa',pre:['Hòa bột cacao với nước nóng cho tan mịn, để nguội bớt.'],r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách lòng'],[20,'g','đường (cho lòng đỏ)'],[45,'ml','dầu ăn'],[20,'g','bột cacao nguyên chất'],[60,'ml','nước nóng'],[60,'g','bột mì số 8'],[55,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh']]}},
+ {id:'rv',n:'Red velvet',lb:'Cốt red velvet',c:'#a5222e',d:'#76131e',note:'Bánh dầu, thoảng cacao',r:{y:2,bake:'170°C trong 30–35 phút',ing:[[150,'g','bột mì đa dụng'],[8,'g','bột cacao'],[0.5,'thìa cà phê','baking soda'],[0.25,'thìa cà phê','muối'],[1,'quả','trứng gà'],[150,'g','đường'],[120,'ml','dầu ăn'],[120,'ml','sữa tươi trộn 1 thìa canh giấm, để 10 phút (buttermilk)'],[1,'thìa cà phê','màu đỏ dạng gel'],[1,'thìa cà phê','giấm trắng'],[1,'thìa cà phê','vani']],st:[
+  'Làm nóng lò 170°C. Lót giấy nến đáy khuôn tròn 18 cm, quét dầu thành khuôn.',
+  'Rây chung bột mì, cacao, baking soda và muối.',
+  'Đánh trứng với đường và dầu cho hòa quyện; thêm buttermilk, giấm, vani và màu đỏ.',
+  'Đổ phần bột vào phần ướt, trộn vừa đều thì dừng để bánh không bị dai.',
+  'Nướng 170°C trong 30–35 phút. Để trong khuôn 10 phút rồi lấy ra vỉ cho nguội hẳn, cắt ngang thành 2 lớp.']}},
+ {id:'mt',n:'Matcha',lb:'Cốt matcha',c:'#a3b866',d:'#7a9343',note:'Chiffon trà xanh',liq:'sữa',pre:['Rây bột matcha chung với bột mì 2 lần để không vón cục.'],r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách lòng'],[20,'g','đường (cho lòng đỏ)'],[40,'ml','dầu ăn'],[55,'ml','sữa tươi'],[62,'g','bột mì số 8'],[8,'g','bột matcha'],[50,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh']]}},
+ {id:'ld',n:'Lá dứa',lb:'Cốt lá dứa',c:'#b2d779',d:'#86b14c',note:'Chiffon lá dứa, cốt dừa',liq:'nước cốt dừa, nước lá dứa',pre:['Xay 8 lá dứa với 50 ml nước, vắt qua vải lọc lấy 30 ml nước cốt.'],r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách lòng'],[20,'g','đường (cho lòng đỏ)'],[40,'ml','dầu ăn'],[30,'ml','nước cốt dừa'],[30,'ml','nước cốt lá dứa'],[70,'g','bột mì số 8'],[50,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh']]}},
+ {id:'cf',n:'Cà phê',lb:'Cốt cà phê',c:'#b88a62',d:'#8a5f3b',note:'Chiffon cà phê phin',liq:'cà phê',r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách lòng'],[20,'g','đường (cho lòng đỏ)'],[40,'ml','dầu ăn'],[50,'ml','cà phê phin pha đặc, để nguội'],[70,'g','bột mì số 8'],[55,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh']]}},
+ {id:'km',n:'Khoai môn',lb:'Cốt khoai môn',c:'#c7aedd',d:'#9f84c0',note:'Chiffon khoai môn tím',liq:'khoai môn nghiền và sữa',pre:['Hấp khoai môn thật chín, nghiền rồi rây cho mịn.'],r:{y:3,bake:'150°C trong 45–50 phút',ing:[[4,'quả','trứng gà, tách lòng'],[20,'g','đường (cho lòng đỏ)'],[40,'ml','dầu ăn'],[60,'g','khoai môn hấp, nghiền mịn'],[45,'ml','sữa tươi'],[65,'g','bột mì số 8'],[50,'g','đường (cho lòng trắng)'],[1,'thìa cà phê','nước cốt chanh'],[null,'','vài giọt màu tím thực phẩm (tuỳ chọn)']]}},
+ {id:'cr',n:'Cà rốt',lb:'Cốt cà rốt',c:'#d6a066',d:'#e46d1f',note:'Bánh dầu, quế, óc chó',r:{y:2,bake:'170°C trong 35–40 phút',ing:[[150,'g','bột mì đa dụng'],[1,'thìa cà phê','bột nở (baking powder)'],[0.5,'thìa cà phê','baking soda'],[1,'thìa cà phê','bột quế'],[0.25,'thìa cà phê','muối'],[2,'quả','trứng gà'],[120,'g','đường nâu'],[120,'ml','dầu ăn'],[180,'g','cà rốt bào nhỏ'],[50,'g','óc chó rang, băm']],st:[
+  'Làm nóng lò 170°C. Lót giấy nến đáy khuôn tròn 18 cm, quét dầu thành khuôn.',
+  'Rây chung bột mì, bột nở, baking soda, quế và muối.',
+  'Đánh trứng với đường nâu và dầu cho hòa quyện, rồi cho cà rốt bào và óc chó vào.',
+  'Trộn phần bột vào vừa đều thì dừng.',
+  'Nướng 170°C trong 35–40 phút. Để nguội 10 phút rồi lấy ra vỉ, nguội hẳn mới cắt ngang thành 2 lớp.']}},
+];
+/* nhân: lượng cho 1 lớp */
+const FI=[
+ {id:'kt',n:'Kem tươi',c:'#fffaf0',h:11,cm:1,note:'Whipping cream đánh bông',r:{ing:[[100,'ml','whipping cream 35%, để lạnh'],[10,'g','đường bột']],st:['Đánh kem với đường bột ở tốc độ vừa tới khi có chóp vừa cứng.','Phết lên cốt dày khoảng 1 cm.']}},
+ {id:'kd',n:'Kem tươi & dâu',c:'#fff6f1',h:12,cm:1.2,bits:'straw',b:'#e2384d',note:'Kem và dâu tươi cắt lát',r:{ing:[[100,'ml','whipping cream 35%, để lạnh'],[10,'g','đường bột'],[6,'quả','dâu tây, cắt lát']],st:['Đánh bông kem với đường bột.','Phết nửa phần kem, xếp dâu cắt lát sát mép, phủ phần kem còn lại cho kín.']}},
+ {id:'md',n:'Mứt dâu',c:'#c9233c',h:7,cm:.5,dam:1,note:'Dâu sên đường',r:{ing:[[120,'g','dâu tây, cắt nhỏ'],[45,'g','đường'],[2,'thìa cà phê','nước cốt chanh']],st:['Đun dâu, đường, chanh ở lửa vừa 10–15 phút, khuấy đều tới khi sệt lại.','Để nguội hẳn trước khi dùng.']}},
+ {id:'ct',n:'Kem trứng',c:'#f6d673',h:9,cm:.8,dam:1,note:'Custard vani mịn',r:{ing:[[125,'ml','sữa tươi'],[2,'lòng đỏ','trứng'],[30,'g','đường'],[10,'g','bột bắp'],[10,'g','bơ lạt'],[0.5,'thìa cà phê','vani']],st:['Đun sữa tới khi lăn tăn.','Đánh lòng đỏ với đường và bột bắp, rót sữa nóng vào từ từ, vừa rót vừa khuấy.','Đổ lại vào nồi, khuấy liên tục ở lửa nhỏ tới khi đặc và sủi vài bọt.','Tắt bếp, cho bơ và vani, phủ màng bọc sát mặt, làm lạnh ít nhất 2 giờ.']}},
+ {id:'gn',n:'Ganache socola',c:'#3d2117',h:8,cm:.6,note:'Socola đen và kem 1:1',r:{ing:[[60,'g','socola đen 55–70%, cắt nhỏ'],[60,'ml','whipping cream']],st:['Đun kem tới khi lăn tăn, rót lên socola, chờ 2 phút rồi khuấy từ giữa ra tới khi bóng mịn.','Để ở nhiệt độ phòng tới khi sệt như bơ đậu phộng rồi mới phết.']}},
+ {id:'cm',n:'Caramel muối',c:'#c47b2b',h:6,cm:.4,dam:1,note:'Đường thắng, kem, muối',r:{ing:[[60,'g','đường'],[50,'ml','whipping cream, làm ấm'],[15,'g','bơ lạt'],[null,'','1 nhúm muối biển']],st:['Thắng đường khô ở lửa vừa tới màu hổ phách.','Tắt bếp, rót kem ấm vào từ từ (hỗn hợp sẽ sôi bùng, đứng xa), khuấy đều.','Cho bơ và muối, khuấy mịn, để nguội tới khi sệt.']}},
+ {id:'cd',n:'Curd chanh dây',c:'#f3b414',h:8,cm:.6,dam:1,bits:'seed',b:'#2b1a0a',note:'Chua thanh, thơm',r:{ing:[[50,'ml','nước cốt chanh dây, lọc bỏ hạt'],[1,'quả','trứng gà'],[40,'g','đường'],[30,'g','bơ lạt, cắt nhỏ']],st:['Khuấy đều trứng, đường và nước chanh dây trong nồi nhỏ.','Nấu lửa nhỏ, khuấy liên tục 5–7 phút tới khi sánh lại, khoảng 80°C.','Tắt bếp, cho bơ vào khuấy mịn, phủ màng bọc, làm lạnh 2 giờ.']}},
+ {id:'xo',n:'Xoài & kem',c:'#fff0c9',h:12,cm:1.2,bits:'cube',b:'#ffad1f',note:'Xoài cát chín, kem tươi',r:{ing:[[1,'quả','xoài chín (khoảng 150 g thịt)'],[80,'ml','whipping cream'],[8,'g','đường bột']],st:['Cắt xoài hạt lựu, thấm bớt nước.','Đánh bông kem, phết lên cốt, rải xoài rồi phết mỏng kem phủ kín.']}},
+ {id:'vq',n:'Việt quất',c:'#4d3b8e',h:7,cm:.5,dam:1,note:'Sốt việt quất sệt',r:{ing:[[120,'g','việt quất'],[30,'g','đường'],[1,'thìa cà phê','nước cốt chanh'],[1,'thìa cà phê','bột bắp hòa 1 thìa canh nước']],st:['Đun việt quất, đường và chanh khoảng 5 phút tới khi quả vỡ bớt.','Cho nước bột bắp vào, khuấy thêm 1 phút tới khi sánh, để nguội.']}},
+ {id:'cc',n:'Kem phô mai',c:'#fff1dc',h:10,cm:.8,note:'Cream cheese béo nhẹ',r:{ing:[[80,'g','cream cheese'],[20,'g','bơ lạt, để mềm'],[25,'g','đường bột']],st:['Đánh mềm bơ với đường bột, cho cream cheese vào đánh vừa mịn, dưới 1 phút.']}},
+ {id:'dd',n:'Đậu đỏ',c:'#7e2f29',h:8,cm:.6,bits:'bean',b:'#4e1712',note:'Đậu đỏ sên dẻo',r:{ing:[[80,'g','đậu đỏ, ngâm qua đêm'],[50,'g','đường'],[null,'','1 nhúm muối']],st:['Nấu đậu với nước ngập tới khi mềm nhừ, khoảng 40–50 phút.','Cho đường và muối, sên lửa nhỏ, đảo đều tới khi sệt dẻo. Để nguội.']}},
+ {id:'ms',n:'Kem mascarpone',hide:1,c:'#fbefd9',h:12,cm:1.2,note:'Nhân tiramisu',r:{ing:[[125,'g','mascarpone, để lạnh'],[80,'ml','whipping cream 35%'],[25,'g','đường bột'],[0.5,'thìa cà phê','vani'],[1,'thìa cà phê','bột cacao để rây giữa các lớp']],st:['Đánh mascarpone với đường bột và vani chỉ vài giây cho mịn; đánh lâu sẽ bị tách.','Đánh bông whipping cream tới chóp mềm, trộn fold vào mascarpone.','Phết lên cốt đã ngâm cà phê, rây một lớp cacao mỏng rồi mới đặt lớp cốt tiếp theo.']}},
+];
+/* kem phủ: đủ phủ + crumb coat bánh 18 cm cao ~3 lớp */
+const FR=[
+ {id:'no',n:'Không phủ',short:'không phủ',note:'Naked cake, lộ cốt',c:null},
+ {id:'sn',n:'Phủ mỏng',short:'phủ mỏng',note:'Semi-naked, lộ cốt',c:'#fffdf7',tint:1,r:{ing:[[250,'ml','whipping cream 35%, để lạnh'],[25,'g','đường bột']],st:['Đánh bông kem với đường bột tới chóp vừa cứng.']},fin:'Phủ một lớp kem mỏng khắp bánh rồi gạt mạnh tay để lộ cốt ở thành, chỉ giữ kem dày trên mặt.'},
+ {id:'kt',n:'Kem tươi',short:'kem tươi',note:'Nhẹ, mát, ít ngọt',c:'#fffdf8',tint:1,r:{ing:[[400,'ml','whipping cream 35%, thật lạnh'],[40,'g','đường bột'],[1,'thìa cà phê','vani'],[50,'g','mascarpone (tuỳ chọn, giúp kem đứng lâu hơn)']],st:['Để tô và que đánh trong ngăn mát 15 phút.','Đánh kem cùng đường bột, vani (và mascarpone) ở tốc độ vừa tới chóp cứng; dừng ngay khi kem có vân rõ, đánh quá sẽ tách nước.']},fin:'Phủ lớp kem hoàn thiện: xoay bàn xoay, giữ spatula đứng yên để gạt phẳng thành và mặt bánh.'},
+ {id:'sm',n:'Bơ Thụy Sĩ',short:'bơ Thụy Sĩ',note:'Swiss meringue, mịn, bền',c:'#fff3d8',tint:1,r:{ing:[[3,'lòng trắng','trứng (khoảng 100 g)'],[150,'g','đường'],[250,'g','bơ lạt, để mềm ở nhiệt độ phòng'],[1,'thìa cà phê','vani'],[null,'','1 nhúm muối']],st:['Khuấy lòng trắng với đường trong tô đặt trên nồi nước sôi lăn tăn tới khi đường tan hết, khoảng 70°C.','Đánh tốc độ cao 8–10 phút tới khi meringue bóng, cứng và nguội hẳn.','Cho bơ vào từng muỗng; kem có thể lợn cợn giữa chừng, cứ đánh tiếp sẽ mịn. Thêm vani và muối.']},fin:'Phủ lớp kem bơ hoàn thiện, gạt phẳng bằng dao gạt; nhúng dao vào nước nóng rồi lau khô để mặt bóng mịn.'},
+ {id:'ch',n:'Kem phô mai',short:'kem phô mai',note:'Cream cheese, chua nhẹ',c:'#fff6e6',tint:1,r:{ing:[[250,'g','cream cheese, để lạnh'],[100,'g','bơ lạt, để mềm'],[150,'g','đường bột'],[1,'thìa cà phê','vani'],[1,'thìa cà phê','nước cốt chanh']],st:['Đánh bơ với đường bột tới khi bông nhẹ.','Cho cream cheese lạnh, vani, chanh vào, đánh vừa mịn trong 30–60 giây; đánh lâu kem sẽ lỏng.','Làm lạnh 20 phút trước khi phủ.']},fin:'Phủ lớp kem phô mai hoàn thiện, làm nhanh tay vì kem mềm khi ấm.'},
+ {id:'ga',n:'Ganache socola',short:'ganache socola',note:'Socola đen, bóng',c:'#3e2218',r:{ing:[[200,'g','socola đen 55–70%, cắt nhỏ'],[200,'ml','whipping cream']],st:['Đun kem tới khi lăn tăn, rót lên socola, chờ 2 phút rồi khuấy bóng mịn.','Để ở nhiệt độ phòng 2–3 giờ tới khi sệt như bơ đậu phộng mới phủ.']},fin:'Phủ ganache lớp hoàn thiện, gạt phẳng; hơ dao gạt qua nước nóng để mặt bóng.'},
+];
+const TI=[{id:'tr',n:'Trắng',c:null},{id:'hg',n:'Hồng dâu',c:'#f7c3d0'},{id:'bh',n:'Bạc hà',c:'#c6ead6'},{id:'vb',n:'Vàng bơ',c:'#f8e2a1'},{id:'tk',n:'Tím khoai môn',c:'#d8c5ee'},{id:'xt',n:'Xanh trời',c:'#c8ddf5'}];
+const DE=[
+ {id:'drip',n:'Socola chảy',ing:'60 g socola đen, 70 ml whipping cream',st:'Làm ganache hơi lỏng, để nguội còn khoảng 32°C. Bánh phải thật lạnh; nhỏ thử một giọt ở mép, đạt thì nhỏ quanh mép rồi đổ phần còn lại lên mặt, dàn phẳng.'},
+ {id:'vien',n:'Viền kem bông',ing:'thêm khoảng 1/3 phần kem phủ, đui sao 1M',st:'Bắt từng bông kem sát nhau quanh mép mặt bánh.'},
+ {id:'chan',n:'Viền chân bánh',ing:'một ít kem phủ, đui sò số 21',st:'Bắt một vòng vỏ sò quanh chân bánh.'},
+ {id:'dau',n:'Dâu tây',ing:'8 quả dâu tây',st:'Rửa, thấm thật khô, giữ cuống, xếp quanh mặt bánh.'},
+ {id:'che',n:'Cherry',ing:'6 quả cherry còn cuống',st:'Thấm khô, đặt quanh mép bánh.'},
+ {id:'vqd',n:'Việt quất',ing:'60 g việt quất',st:'Rắc thành từng cụm quanh mặt bánh.'},
+ {id:'bh',n:'Lá bạc hà',ing:'1 nhánh bạc hà',st:'Ngắt lá non, cài cạnh trái cây.'},
+ {id:'com',n:'Cốm màu',ing:'2 thìa canh cốm màu',st:'Rắc lên mặt và thành bánh khi kem còn ẩm để cốm bám.'},
+ {id:'vang',n:'Lá vàng',ing:'vài mảnh lá vàng ăn được',st:'Gắp bằng nhíp hoặc cọ khô, tránh chạm tay ướt.'},
+ {id:'mac',n:'Macaron',ing:'4 cái macaron',st:'Cắm nghiêng vào mặt kem ngay trước khi mang ra để vỏ không bị ỉu.'},
+ {id:'cacao',n:'Cacao rắc mặt',hide:1,ing:'2 thìa canh bột cacao nguyên chất',st:'Rây đều cacao phủ kín mặt bánh ngay trước khi bắt bông kem và mang ra, để cacao không bị ẩm.'},
+];
+const STD=[{id:'su',n:'Đĩa sứ trắng'},{id:'lam',n:'Đĩa men lam'},{id:'go',n:'Thớt gỗ'},{id:'ch',n:'Đế chân cao'}];
+const DR=[{id:'0',n:'Không cần'},{id:'cf',n:'Cà phê sữa đá'},{id:'td',n:'Trà đào'},{id:'ts',n:'Trà sữa trân châu'}];
+const PRE=[
+ {nm:'Kem dâu kiểu Việt',st:['va','kd','va','kd','va'],f:'kt',t:'tr',d:['vien','dau'],n:0,w:'',s:'su',k:'cf'},
+ {nm:'Socola ganache',st:['so','gn','so','gn','so'],f:'ga',t:'tr',d:['chan','che','vang'],n:0,w:'',s:'lam',k:'0'},
+ {nm:'Red velvet',st:['rv','cc','rv','cc','rv'],f:'ch',t:'tr',d:['vien','vqd','bh'],n:0,w:'',s:'su',k:'td'},
+ {nm:'Matcha đậu đỏ',st:['mt','dd','mt','kt','mt'],f:'kt',t:'bh',d:['chan','vang'],n:0,w:'',s:'go',k:'ts'},
+ {nm:'Chanh dây',st:['va','cd','va','cd','va'],f:'sm',t:'vb',d:['vien','vqd','bh'],n:0,w:'',s:'ch',k:'td'},
+ {nm:'Sinh nhật caramel',st:['so','cm','so','cm','so'],f:'sm',t:'hg',d:['drip','mac','com'],n:5,w:'HPBD',s:'ch',k:'ts'},
+ {nm:'Tiramisu',st:['cf','ms','cf','ms','cf'],f:'sn',t:'tr',d:['cacao','vien'],n:0,w:'',s:'go',k:'cf'},
+];
+const SPm=by(SP),FIm=by(FI),FRm=by(FR),TIm=by(TI),DEm=by(DE),STm=by(STD),DRm=by(DR);
+const lab=id=>SPm[id]?SPm[id].lb:FIm[id]?FIm[id].n:'';
+const DRIP='#3b1f14',SPR=['#ff5d8f','#ffd23f','#5ec8f2','#7bd389','#b28dff','#ffffff'],CAND=['#ff8fb1','#8fd3ff','#ffd66b','#a8e6a1','#c9a7ff'],MAC=['#f4a6b8','#a8dcc0','#c9b3e6','#f6dc86'];
+
+/* ---------- Vẽ ---------- */
+const RY=34,RX=116,GY=350;
+const band=(cx,r,ry,y0,y1)=>`M${r1(cx-r)} ${r1(y0)}A${r1(r)} ${r1(ry)} 0 0 0 ${r1(cx+r)} ${r1(y0)}L${r1(cx+r)} ${r1(y1)}A${r1(r)} ${r1(ry)} 0 0 1 ${r1(cx-r)} ${r1(y1)}Z`;
+const fcol=s=>{const fr=FRm[s.f];if(!fr||!fr.c)return'#fff8ee';const t=TIm[s.t];return fr.tint&&t&&t.c?t.c:fr.c};
+const tr=(x,y)=>`transform="translate(${r1(x)} ${r1(y)})"`;
+const bit=(t,x,y)=>t==='straw'?`<path d="M${r1(x-5)} ${r1(y+3)}a5 5 0 0 1 10 0z" fill="#e2384d"/>`:t==='cube'?`<rect x="${r1(x-3.5)}" y="${r1(y-3)}" width="7" height="6" rx="1.5" fill="#ffad1f"/>`:t==='bean'?`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="3" ry="2.2" fill="#4e1712"/>`:`<circle cx="${r1(x)}" cy="${r1(y)}" r="1.3" fill="#2b1a0a"/>`;
+const straw=(x,y)=>`<g ${tr(x,y)}><path d="M0 -22C5 -22 10 -12 9 -6C8 -1 4 0 0 0C-4 0 -8 -1 -9 -6C-10 -12 -5 -22 0 -22Z" fill="#df2a40"/><path d="M-4 -14q1 -4 3 -5" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>${[[-3,-11],[3,-13],[0,-17],[-5,-6],[5,-6],[0,-7]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx=".8" ry="1.1" fill="#ffe08a"/>`).join('')}<path d="M-9 0L-4 -4L0 -1L4 -4L9 0L4 2L-4 2Z" fill="#3c8a3a"/></g>`;
+const cherry=(x,y)=>`<g ${tr(x,y)}><path d="M0 -12C1 -19 5 -23 10 -25" stroke="#5b3a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cy="-7" r="7.5" fill="#b0142e"/><circle cx="-2.6" cy="-9.6" r="2.2" fill="#fff" opacity=".45"/></g>`;
+const blue=(x,y)=>`<g ${tr(x,y)}><circle cy="-4" r="4.6" fill="#34407e"/><circle cx="-1.6" cy="-5.6" r="1.4" fill="#9aa6e0" opacity=".7"/><path d="M-1.4 -8.2l1.4 1.1 1.4 -1.1" stroke="#1d244c" stroke-width="1" fill="none"/></g>`;
+const mint=(x,y,rot)=>`<g ${tr(x,y)}><g transform="rotate(${rot})"><path d="M0 0C-7 -4 -7 -13 0 -18C7 -13 7 -4 0 0Z" fill="#3f9a52"/><path d="M0 -2V-15" stroke="#2a7039" stroke-width=".9"/></g></g>`;
+const macaron=(x,y,c)=>`<g ${tr(x,y)}><g transform="rotate(-8)"><rect x="-12" y="-24" width="24" height="9" rx="4.5" fill="${c}"/><rect x="-11" y="-16" width="22" height="4" fill="#fff6ea"/><rect x="-12" y="-12" width="24" height="9" rx="4.5" fill="${c}"/><path d="M-11 -15.5H11M-11 -12.3H11" stroke="#000" stroke-opacity=".1"/><ellipse cx="-5" cy="-21" rx="4" ry="1.4" fill="#fff" opacity=".4"/></g></g>`;
+const rosette=(x,y,c)=>`<g ${tr(x,y-3)}><circle r="8" fill="${c}"/><path d="M-4.5 0a4.5 4.5 0 1 1 4.5 4.5a2.8 2.8 0 0 1 -2.8 -2.8" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="1.3"/><circle cx="-2.5" cy="-3" r="2" fill="#fff" opacity=".35"/></g>`;
+const shell=(x,y,c)=>`<g ${tr(x,y)}><ellipse rx="7" ry="5.5" fill="${c}"/><path d="M-4 -1q4 -4 8 0" stroke="#000" stroke-opacity=".13" fill="none"/></g>`;
+const spr=(x,y,rot,c)=>`<rect x="${r1(x-2)}" y="${r1(y-.75)}" width="4" height="1.5" rx=".7" fill="${c}" transform="rotate(${Math.round(rot)} ${r1(x)} ${r1(y)})"/>`;
+const gold=(x,y,rr)=>{const p=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2,k=3+rr()*4;p.push(`${r1(x+k*Math.cos(a))},${r1(y+k*.75*Math.sin(a))}`)}return`<polygon points="${p.join(' ')}" fill="url(#gold)"/>`};
+function candle(x,y,i,blown,smoke){const c=CAND[i%5],X=r1(x);let g=`<g><rect x="${r1(x-3)}" y="${r1(y-36)}" width="6" height="36" rx="2" fill="${c}"/><path d="M${r1(x-3)} ${r1(y-29)}l6 -4M${r1(x-3)} ${r1(y-19)}l6 -4M${r1(x-3)} ${r1(y-9)}l6 -4" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M${X} ${r1(y-36)}v-5" stroke="#3a2a22" stroke-width="1.3"/>`;
+ if(!blown)g+=`<circle class="glow" cx="${X}" cy="${r1(y-47)}" r="15" fill="url(#glow)"/><path class="flame" d="M${X} ${r1(y-57)}C${r1(x+5)} ${r1(y-50)} ${r1(x+5)} ${r1(y-42)} ${X} ${r1(y-41)}C${r1(x-5)} ${r1(y-42)} ${r1(x-5)} ${r1(y-50)} ${X} ${r1(y-57)}Z" fill="url(#flame)"/>`;
+ else if(smoke)g+=`<path class="smoke" d="M${X} ${r1(y-42)}c-4 -6 4 -10 0 -16s4 -10 0 -16" stroke="#a49a96" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ return g+'</g>'}
+function standSvg(t,cx,B,R){const pr=R+32,pry=RY+12;let g='';
+ if(t==='ch'){g+=`<ellipse cx="${cx}" cy="${GY-2}" rx="104" ry="20" fill="url(#shadow)"/><ellipse cx="${cx}" cy="${GY-6}" rx="64" ry="15" fill="#d6ccc4"/><ellipse cx="${cx}" cy="${GY-10}" rx="64" ry="15" fill="#f6f2ee"/><path d="M${cx-11} ${B+16}C${cx-11} ${B+40} ${cx-24} ${GY-24} ${cx-30} ${GY-12}L${cx+30} ${GY-12}C${cx+24} ${GY-24} ${cx+11} ${B+40} ${cx+11} ${B+16}Z" fill="#ebe3dc"/><path d="M${cx-5} ${B+22}C${cx-5} ${B+40} ${cx-12} ${GY-26} ${cx-16} ${GY-14}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/>`}
+ else g+=`<ellipse cx="${cx}" cy="${B+24}" rx="${pr+22}" ry="${pry+8}" fill="url(#shadow)"/>`;
+ if(t==='go')g+=`<path d="${band(cx,pr,pry,B+2,B+14)}" fill="#8e5d34"/><ellipse cx="${cx}" cy="${B+2}" rx="${pr}" ry="${pry}" fill="#c9935f"/>${[.84,.62,.4].map(k=>`<ellipse cx="${cx}" cy="${B+2}" rx="${r1(pr*k)}" ry="${r1(pry*k)}" fill="none" stroke="#b27c47" stroke-width="1.4"/>`).join('')}`;
+ else{const yo=t==='ch'?B+6:B+4;g+=`<ellipse cx="${cx}" cy="${yo+8}" rx="${pr-8}" ry="${pry-4}" fill="#cfc5be"/><path d="${band(cx,pr,pry,yo,yo+5)}" fill="#e2dad3"/><ellipse cx="${cx}" cy="${yo}" rx="${pr}" ry="${pry}" fill="#fcfaf7"/><ellipse cx="${cx}" cy="${yo+2}" rx="${R+10}" ry="${RY+4}" fill="#f1ebe5"/>`;
+  if(t==='lam')g+=`<ellipse cx="${cx}" cy="${yo}" rx="${pr-11}" ry="${pry-5}" fill="none" stroke="#2c53a3" stroke-width="9" stroke-dasharray="30 8 12 16 24 10" opacity=".9"/><ellipse cx="${cx}" cy="${yo}" rx="${pr-2}" ry="${pry-1}" fill="none" stroke="#2c53a3" stroke-width="1.6"/>`}
+ return g}
+function drinkSvg(t,x,gy,sip,act){const H=96,tw=48,bw=38,lv=[.84,.6,.36,.1][Math.min(3,sip)],top=gy-H,yl=gy-6-(H-10)*lv,w=y=>bw+(tw-bw)*((gy-y)/H);
+ const fill=t==='cf'?'url(#cfL)':t==='td'?'url(#tdL)':'url(#tsL)';
+ let g=`<ellipse cx="${x}" cy="${gy+1}" rx="28" ry="6" fill="#3b0f1e" opacity=".16"/><path d="M${r1(x-w(yl)/2+2.5)} ${r1(yl)}L${r1(x+w(yl)/2-2.5)} ${r1(yl)}L${x+bw/2-3} ${gy-5}L${x-bw/2+3} ${gy-5}Z" fill="${fill}"/>`;
+ if(t==='ts')for(let i=0;i<10;i++)g+=`<circle cx="${x-13+(i%5)*6.5}" cy="${gy-10-Math.floor(i/5)*6}" r="3.2" fill="#2a1a12"/>`;
+ if(t==='td'&&lv>.2)g+=`<path d="M${x-12} ${r1(yl+26)}a9 9 0 0 1 16 0a8 6 0 0 0 -16 0z" fill="#ffb37a" stroke="#ff8a4c"/><path d="M${x-2} ${r1(yl+40)}a8 8 0 0 1 14 0a7 5 0 0 0 -14 0z" fill="#ffc08f" stroke="#ff8a4c"/>`;
+ if((t==='cf'||t==='td')&&lv>.2)g+=[[-12,3,10],[2,7,-14],[-5,16,8]].map(([dx,dy,a])=>`<rect x="${x+dx}" y="${r1(yl+dy)}" width="11" height="11" rx="2.5" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".8" transform="rotate(${a} ${x+dx+5} ${r1(yl+dy+5)})"/>`).join('');
+ g+=t==='ts'?`<path d="M${x+4} ${gy-12}L${x+12} ${top-26}" stroke="#6b4ea0" stroke-width="7" stroke-linecap="round"/>`:t==='td'?`<path d="M${x+5} ${gy-12}L${x+14} ${top-24}" stroke="#7fb24a" stroke-width="4" stroke-linecap="round"/>`:`<path d="M${x+5} ${gy-12}L${x+15} ${top-22}" stroke="#e9577a" stroke-width="4" stroke-linecap="round"/>`;
+ g+=`<path d="M${x-tw/2} ${top}L${x+tw/2} ${top}L${x+bw/2} ${gy}L${x-bw/2} ${gy}Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".9" stroke-width="1.5"/><path d="M${x-tw/2+6} ${top+8}L${x-bw/2+5} ${gy-8}" stroke="#fff" stroke-width="2.5" opacity=".7" stroke-linecap="round"/>`;
+ return`<g class="drink"${act?' data-a="g-sip"':''}>${g}</g>`}
+function cardSvg(x,gy,name,act){return`<g class="tent"${act?' data-a="g-card"':''}><path d="M${x-22} ${gy}L${x-14} ${gy-50}L${x+20} ${gy-53}L${x+24} ${gy-4}Z" fill="#e9dccd"/><path d="M${x-28} ${gy+2}L${x-18} ${gy-48}L${x+18} ${gy-52}L${x+26} ${gy-2}Z" fill="#fffaf2" stroke="#e2d1c1"/><text x="${x}" y="${gy-24}" transform="rotate(-4 ${x} ${gy-24})" class="cardt">${esc(name.slice(0,10))}</text><path d="M${x-4} ${gy-12}c-3 -4 3 -6 4 -2c1 -4 7 -2 4 2l-4 4z" fill="#e2405f"/></g>`}
+function dripPath(cx,R,ry,ty,ay){const r=rng(3);let p=`M${r1(cx-R)} ${r1(ty)}A${R} ${ry} 0 0 0 ${r1(cx+R)} ${r1(ty)}L${r1(cx+R)} ${r1(ty+3)}`;const K=11;
+ for(let k=K-1;k>=0;k--){const x=cx-R+2*R*(k+.5)/K+(r()-.5)*8,w=6+r()*4,L=10+r()*(k%3===1?26:14),b=ay(x,ty);
+  p+=`L${r1(x+w/2)} ${r1(ay(x+w/2,ty)+3)}L${r1(x+w/2)} ${r1(b+L)}A${r1(w/2)} ${r1(w/2)} 0 0 1 ${r1(x-w/2)} ${r1(b+L)}L${r1(x-w/2)} ${r1(ay(x-w/2,ty)+3)}`}
+ return p+`L${r1(cx-R)} ${r1(ty+3)}Z`}
+
+function scene(s,o={}){
+ const ins=!!o.inside,cut=ins?4:Math.min(4,o.cut|0),cx=ins?168:230,ry=RY,rx=RX;
+ const fr=FRm[s.f]||FRm.no,naked=fr.id==='no',semi=fr.id==='sn';
+ const fs=naked?0:semi?2:7,ft=naked?0:semi?4:7,R=rx+fs,B=s.s==='ch'?280:316;
+ const L=s.st.map(id=>SPm[id]?{...SPm[id],k:'sp',h:24}:{...FIm[id],k:'fi'});
+ const h=L.reduce((a,l)=>a+l.h,0),Ht=h+ft,ty=B-Ht,fc=fcol(s),has=id=>s.d.includes(id),drip=has('drip');
+ const ay=(x,y,r=R)=>y+ry*Math.sqrt(Math.max(0,1-((x-cx)/r)**2));
+ const al=cut*22.5,inW=th=>cut>0&&Math.abs(((th-90)%360+540)%360-180)<al+7;
+ const P=(th,k)=>{const a=th*Math.PI/180;return[cx+k*R*Math.cos(a),ty+k*ry*Math.sin(a)]};
+ let out=`<ellipse cx="${cx}" cy="${B-50}" rx="220" ry="160" fill="url(#spot)"/>`+standSvg(s.s,cx,B,R);
+ const extras=()=>(!ins&&o.card?cardSvg(46,GY,o.card,o.gift):'')+(!ins&&s.k!=='0'?drinkSvg(s.k,416,GY,o.sip|0,o.gift):'');
+ if(!L.length)return out+`<g class="ghost"><path d="${band(cx,rx,ry,B-72,B)}"/><ellipse cx="${cx}" cy="${B-72}" rx="${rx}" ry="${ry}"/></g>`+extras();
+ let c='';
+ if(naked||semi){let y=ty+ft;
+  for(let i=L.length-1;i>=0;i--){const l=L[i];c+=`<path${o.fresh&&i===L.length-1?' class="drop"':''} d="${band(cx,rx,ry,y,y+l.h)}" fill="${l.k==='sp'?`url(#p-${l.id})`:l.c}"/>`;
+   if(l.bits)for(let j=0;j<9;j++){const x=cx-rx+2*rx*(j+.5)/9,th=Math.acos((x-cx)/rx)*180/Math.PI;if(!inW(th))c+=bit(l.bits,x,ay(x,y,rx)+l.h/2)}
+   y+=l.h}
+  if(semi)c+=`<path d="${band(cx,R,ry,ty,ty+Ht)}" fill="${fc}" opacity=".5"/>`+[.22,.5,.78].map((k,i)=>{const x1=cx-R*(.85-i*.1),x2=cx+R*(.45+i*.15),y=ty+Ht*k;return`<path d="M${r1(x1)} ${r1(ay(x1,y))}A${R} ${ry} 0 0 0 ${r1(x2)} ${r1(ay(x2,y))}" fill="none" stroke="${fc}" stroke-width="${4+i}" stroke-linecap="round" opacity=".9"/>`}).join('');
+ }else c+=`<path d="${band(cx,R,ry,ty,ty+Ht)}" fill="${fc}"/>`;
+ c+=`<path d="${band(cx,R,ry,ty,ty+Ht)}" fill="url(#shade)"/>`;
+ const rr=rng(11);
+ if(has('com'))for(let i=0;i<34;i++){const x=cx+(rr()*2-1)*R*.95,d=rr()*Ht,rot=rr()*180,th=Math.acos((x-cx)/R)*180/Math.PI;if(!inW(th))c+=spr(x,ay(x,ty)+d,rot,SPR[i%6])}
+ if(has('vang')){const rg=rng(21);for(let i=0;i<4;i++){const x=cx+(rg()*1.6-.8)*R,d=8+rg()*(Ht-16),th=Math.acos((x-cx)/R)*180/Math.PI;if(!inW(th))c+=gold(x,ay(x,ty)+d,rg)}}
+ if(has('chan'))for(let th=0;th<=180;th+=10){if(inW(th))continue;const a=th*Math.PI/180;c+=shell(cx+R*Math.cos(a),B+ry*Math.sin(a)-3,fc)}
+ const topL=L[L.length-1];
+ c+=`<ellipse cx="${cx}" cy="${r1(ty)}" rx="${R}" ry="${ry}" fill="${drip?DRIP:naked?(topL.k==='sp'?`url(#p-${topL.id})`:topL.c):fc}"/>`;
+ if(drip)c+=`<path d="${dripPath(cx,R,ry,ty,ay)}" fill="${DRIP}"/>`;
+ if(has('cacao'))c+=`<ellipse cx="${cx}" cy="${r1(ty)}" rx="${R-1}" ry="${ry-.6}" fill="url(#cocoa)"/>`;
+ c+=`<ellipse cx="${cx}" cy="${r1(ty)}" rx="${R}" ry="${ry}" fill="url(#tophi)"/>`;
+ if(has('com')){const rt=rng(9);for(let i=0;i<40;i++){const th=rt()*360,k=Math.sqrt(rt())*.92,rot=rt()*180;if(inW(th))continue;const[x,y]=P(th,k);c+=spr(x,y,rot,SPR[i%6])}}
+ if(has('vang')){const rg=rng(33);for(let i=0;i<4;i++){const th=rg()*360,k=.2+rg()*.6;if(!inW(th)){const[x,y]=P(th,k);c+=gold(x,y,rg)}}}
+ if(s.w){const fz=Math.min(22,R*1.55/(s.w.length*.5));c+=`<text class="pipe" transform="translate(${cx} ${r1(ty+5)}) scale(1 .6)" font-size="${r1(fz)}" fill="${drip||fr.id==='ga'||has('cacao')?'#fff1d6':'#5a2a1a'}">${esc(s.w)}</text>`}
+ const it=[],add=(th,k,fn)=>{if(inW(th))return;const[x,y]=P(th,k);it.push([y,fn(x,y)])},rc=naked?'#fff8ee':fc;
+ if(has('vien'))for(let i=0;i<20;i++)add(i*18+9,.9,(x,y)=>rosette(x,y,rc));
+ if(has('dau'))for(let i=0;i<8;i++)add(22.5+i*45,.68,straw);
+ if(has('che'))for(let i=0;i<6;i++)add(i*60+(has('dau')?0:30),.74,cherry);
+ if(has('vqd')){const rb=rng(5);for(let i=0;i<8;i++)for(let j=0;j<3;j++)add(i*45+(j-1)*7+rb()*4,.8-(j%2)*.13,blue)}
+ if(has('bh'))for(let i=0;i<5;i++)add(i*72+40,.56,(x,y)=>mint(x,y,i%2?-30:28));
+ if(has('mac'))[172,8,138,42].forEach((th,i)=>add(th,.74,(x,y)=>macaron(x,y,MAC[i])));
+ const n=s.n|0;for(let i=0;i<n;i++)add(n===1?270:205+130*i/(n-1),.46,(x,y)=>candle(x,y,i,o.blown,o.smoke));
+ it.sort((a,b)=>a[0]-b[0]);c+=it.map(a=>a[1]).join('');
+ const act=o.act?` data-a="${o.act}"`:'';
+ if(cut){const a=al*Math.PI/180,sa=Math.sin(a),ca=Math.cos(a),py=ty+ry*ca,key=o.key||'x';
+  out+=`<defs><mask id="m-${key}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="460"><rect x="-20" y="-20" width="500" height="460" fill="#fff"/><path d="M${cx} ${r1(ty)}L${r1(cx-R*sa)} ${r1(py)}L${r1(cx-R*sa)} 460L${r1(cx+R*sa)} 460L${r1(cx+R*sa)} ${r1(py)}Z" fill="#000"/></mask></defs><g class="cake${o.bump?' bump':''}" mask="url(#m-${key})"${act}>${c}</g>`;
+  let f='';
+  for(const sg of[-1,1]){const Px=cx+sg*R*sa,Py=py,pt=(u,d)=>[cx+u*(Px-cx),ty+u*(Py-ty)+d],ps=(u,d)=>pt(u,d).map(r1).join(',');
+   const q=(u0,u1,d0,d1,fill,ex='')=>`<polygon points="${ps(u0,d0)} ${ps(u1,d0)} ${ps(u1,d1)} ${ps(u0,d1)}" fill="${fill}"${ex}/>`;
+   if(!naked)f+=q(0,1,0,Ht,fc);
+   const ui=rx/R;let d=ft;
+   for(let i=L.length-1;i>=0;i--){const l=L[i];f+=q(0,ui,d,d+l.h,l.k==='sp'?`url(#p-${l.id})`:l.c);if(l.bits)[.18,.4,.62,.84].forEach(u=>{const[x,y]=pt(u*ui,d+l.h/2);f+=bit(l.bits,x,y)});d+=l.h}
+   if(drip)f+=q(0,1,0,3.5,DRIP);
+   if(has('cacao'))f+=q(0,1,0,2.5,'#6b3c22');
+   if(al<90&&sg<0)f+=q(0,1,0,Ht,'#000',' opacity=".08"');
+  }
+  out+=`<g class="faces"${act}>${f}</g>`;
+ }else out+=`<g class="cake${o.bump?' bump':''}"${act}>${c}</g>`;
+ if(ins){const tn=TIm[s.t],items=[];if(!naked)items.push({y:ty+ft/2,t:'Kem phủ: '+fr.short+(fr.tint&&tn&&tn.c?' '+tn.n.toLowerCase():''),ax:cx+R*.86});
+  let d=ft;for(let i=L.length-1;i>=0;i--){items.push({y:ty+d+L[i].h/2,t:lab(L[i].id),ax:cx+R*.42});d+=L[i].h}
+  let prev=-1e9;items.forEach(x=>{x.ly=Math.max(x.y,prev+16);prev=x.ly});
+  const over=prev-(B+44);if(over>0)items.forEach(x=>x.ly-=over);
+  const lx=cx+R+24;
+  out+=`<g class="lbls">${items.map(x=>`<path d="M${r1(x.ax)} ${r1(x.y)}H${r1(cx+R+8)}L${r1(lx-5)} ${r1(x.ly)}"/><circle cx="${r1(x.ax)}" cy="${r1(x.y)}" r="2.3"/><text x="${r1(lx)}" y="${r1(x.ly+4.5)}">${esc(x.t)}</text>`).join('')}</g>`}
+ return out+extras()}
+
+function defs(){
+ const pats=SP.map(x=>`<pattern id="p-${x.id}" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="${x.c}"/><circle cx="3" cy="3" r="1.1" fill="${x.d}"/><circle cx="11" cy="8" r=".9" fill="${x.d}"/><circle cx="13.5" cy="2.5" r=".6" fill="${x.d}"/><circle cx="6" cy="9.5" r=".7" fill="${x.d}"/></pattern>`).join('');
+ const st=(o,c,a=1)=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`;
+ $('defs').innerHTML=pats+
+ `<pattern id="cocoa" width="7" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="6" fill="#6e3f24"/><circle cx="1.5" cy="1.5" r=".7" fill="#8c5634"/><circle cx="5" cy="4" r=".6" fill="#4f2a16"/><circle cx="5.5" cy="1" r=".4" fill="#9a6440"/></pattern>`+
+ `<linearGradient id="shade" x1="0" x2="1">${st(0,'#000',.24)}${st(.12,'#000',.06)}${st(.3,'#fff',.18)}${st(.45,'#fff',.04)}${st(.75,'#000',.05)}${st(1,'#000',.3)}</linearGradient>`+
+ `<radialGradient id="tophi" cx=".36" cy=".3" r=".75">${st(0,'#fff',.38)}${st(1,'#fff',0)}</radialGradient>`+
+ `<radialGradient id="shadow">${st(0,'#3b0f1e',.3)}${st(1,'#3b0f1e',0)}</radialGradient>`+
+ `<radialGradient id="spot"><stop offset="0" style="stop-color:var(--spot)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--spot)" stop-opacity="0"/></radialGradient>`+
+ `<radialGradient id="flame" cx=".5" cy=".72" r=".62">${st(0,'#fffbe0')}${st(.45,'#ffd25a')}${st(1,'#ff7a1a')}</radialGradient>`+
+ `<radialGradient id="glow">${st(0,'#ffd36b',.65)}${st(1,'#ffd36b',0)}</radialGradient>`+
+ `<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">${st(0,'#f6dc8a')}${st(.5,'#c8962e')}${st(1,'#f2d27a')}</linearGradient>`+
+ `<linearGradient id="glass" x1="0" x2="1">${st(0,'#fff',.4)}${st(.3,'#fff',.12)}${st(1,'#fff',.32)}</linearGradient>`+
+ `<linearGradient id="cfL" x1="0" y1="0" x2="0" y2="1">${st(0,'#c49468')}${st(1,'#4a2a17')}</linearGradient>`+
+ `<linearGradient id="tdL" x1="0" y1="0" x2="0" y2="1">${st(0,'#f9bd62')}${st(1,'#e0701d')}</linearGradient>`+
+ `<linearGradient id="tsL" x1="0" y1="0" x2="0" y2="1">${st(0,'#ecd3b4')}${st(1,'#c89a6c')}</linearGradient>`}
+
+/* ---------- Âm thanh ---------- */
+let sound=true,ac=null;try{sound=localStorage.getItem('banhkem-sound')!=='0'}catch(e){}
+const actx=()=>{if(!sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}};
+function tone(f,t0,d,type,vol){const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,f0,f1,vol){const a=actx();if(!a)return;const b=a.createBuffer(1,Math.floor(a.sampleRate*d),a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const n=a.createBufferSource();n.buffer=b;const fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.setValueAtTime(f0,a.currentTime);fl.frequency.exponentialRampToValueAtTime(f1,a.currentTime+d);const g=a.createGain();g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);n.connect(fl).connect(g).connect(a.destination);n.start()}
+const SND={
+ add:()=>tone(520+Math.random()*220,0,.18,'sine',.12),
+ cut:()=>{noise(.32,2600,600,.25);tone(110,.26,.2,'sine',.22)},
+ blow:()=>noise(.9,900,260,.4),
+ sip:()=>{noise(.22,700,1500,.16);setTimeout(()=>noise(.18,600,1300,.12),180)},
+ song:()=>{const N=[[392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],[392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2],[392,.75],[392,.25],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,2],[698.46,.75],[698.46,.25],[659.25,1],[523.25,1],[587.33,1],[523.25,2.5]];let t=0;for(const[f,d]of N){tone(f,t,d*.4+.15,'triangle',.13);t+=d*.4}}};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>';
+function paintSound(){document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-pressed',String(sound));b.setAttribute('aria-label',sound?'Tắt âm thanh':'Bật âm thanh');b.innerHTML=SPK+(sound?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>'})}
+
+/* ---------- Công thức ---------- */
+const FR4={.25:'¼',.5:'½',.75:'¾'};
+const num=v=>{const i=Math.floor(v),f=Math.round((v-i)*100)/100;if(!f)return String(i);if(FR4[f])return(i||'')+FR4[f];return String(Math.round(v*100)/100).replace('.',',')};
+const qty=(q,u,f)=>{let v=q*f;if(['quả','lòng đỏ','lòng trắng'].includes(u))v=Math.max(1,Math.round(v));else if(u==='g'||u==='ml')v=v>=20?Math.round(v/5)*5:Math.max(1,Math.round(v));else v=Math.max(.25,Math.round(v*4)/4);return num(v)};
+const ingS=([q,u,n],f=1)=>q==null?n:`${qty(q,u,f)} ${u} ${n}`.replace(/\s+/g,' ');
+const CH=x=>['Tách trứng khi còn lạnh rồi để về nhiệt độ phòng. Làm nóng lò trước 15 phút.',...(x.pre||[]),
+ `Khuấy lòng đỏ với phần đường lòng đỏ, lần lượt cho dầu và ${x.liq} vào, khuấy tan.`,
+ 'Rây bột vào, trộn vừa mịn thì dừng.',
+ 'Đánh lòng trắng với nước cốt chanh tới khi nổi bọt to, cho đường làm 3 lần, đánh tới chóp cứng: nhấc que lên, đầu kem chỉ cong nhẹ.',
+ 'Trộn 1/3 lòng trắng vào phần lòng đỏ cho loãng bớt, rồi đổ tất cả vào phần lòng trắng còn lại, trộn kiểu fold (vét đáy, lật lên) thật nhẹ tay.',
+ `Đổ vào khuôn đế rời 18 cm (không chống dính, không quét dầu), gõ nhẹ cho vỡ bọt khí. Nướng ${x.r.bake}; xiên que tre vào giữa, rút ra khô là chín.`,
+ `Úp ngược khuôn cho bánh nguội hẳn (khoảng 1 giờ) rồi mới gỡ; cắt ngang thành ${x.r.y} lớp đều nhau.`];
+function recipeData(s){
+ const cnt=a=>a.reduce((m,id)=>(m[id]=(m[id]||0)+1,m),{});
+ const sps=cnt(s.st.filter(id=>SPm[id])),fis=cnt(s.st.filter(id=>FIm[id]));
+ const nSp=s.st.filter(id=>SPm[id]).length,nFi=s.st.length-nSp;
+ const fr=FRm[s.f],tn=TIm[s.t],naked=fr.id==='no';
+ const Ht=s.st.reduce((a,id)=>a+(SPm[id]?24:FIm[id].h),0)+7;
+ const secs=[];
+ for(const[id,n]of Object.entries(sps)){const x=SPm[id],f=n/x.r.y;
+  secs.push({h:`${x.lb} · ${n} lớp`,meta:`${f===1?'Đúng 1 mẻ':`Đã nhân ×${num(Math.round(f*100)/100)} mẻ gốc`} (1 mẻ = 1 khuôn 18 cm, cắt được ${x.r.y} lớp). Nướng ${x.r.bake}${f<.9?'; mẻ nhỏ hơn nên rút bớt 5–10 phút':f>1.4?'; chia làm 2 khuôn và nướng lần lượt':''}.`,ing:x.r.ing.map(i=>ingS(i,f)),st:x.r.st||CH(x)})}
+ const tira=s.st.includes('ms');
+ if(nSp)secs.push(tira?{h:'Siro cà phê ngâm cốt',meta:'Vị đặc trưng của tiramisu.',ing:['120 ml cà phê phin hoặc espresso thật đậm','20 g đường','15 ml rượu rum hoặc Kahlúa (tuỳ chọn)'],st:['Khuấy tan đường trong cà phê còn ấm, để nguội rồi thêm rượu.','Quét thật đẫm lên mặt mỗi lớp cốt, quét 2 lượt để cà phê thấm sâu.']}:{h:'Siro tưới cốt',meta:'Giúp cốt ẩm và giữ được lâu hơn.',ing:['50 ml nước','50 g đường'],st:['Đun tới khi đường tan, để nguội. Quét đều lên mặt mỗi lớp cốt trước khi xếp nhân.']});
+ for(const[id,n]of Object.entries(fis)){const x=FIm[id];secs.push({h:`Nhân ${x.n.toLowerCase()} · ${n} lớp`,meta:n>1?`Lượng đã nhân cho ${n} lớp.`:'Lượng cho 1 lớp.',ing:x.r.ing.map(i=>ingS(i,n)),st:x.r.st})}
+ if(!naked){const fb=Math.max(.75,Math.min(1.5,Math.round(Ht/100*4)/4)),bd=s.d.includes('vien')||s.d.includes('chan'),ff=fb+(bd?.25:0);
+  const why=[fb>1?'bánh cao':fb<1?'bánh thấp':'',bd?'có bắt viền':''].filter(Boolean).join(', ');
+  const st=[...fr.r.st];if(fr.tint&&tn.c)st.push(`Pha màu ${tn.n.toLowerCase()}: thêm từng giọt màu thực phẩm dạng gel vào kem đã đánh xong, đánh thêm vài giây cho đều; màu sẽ đậm lên sau 30 phút.`);
+  secs.push({h:`Kem phủ: ${fr.n.toLowerCase()}${fr.tint&&tn.c?', màu '+tn.n.toLowerCase():''}`,meta:ff===1?'Đủ để phủ lớp lót và lớp hoàn thiện.':`Đã nhân ×${num(ff)} (${why}).`,ing:fr.r.ing.map(i=>ingS(i,ff)),st})}
+ const ORD=['cacao','drip','vien','chan','dau','che','vqd','bh','com','vang','mac'],dec=ORD.filter(id=>s.d.includes(id)).map(id=>DEm[id]);
+ if(dec.length||s.n||s.w)secs.push({h:'Trang trí',meta:'',ing:[...dec.map(x=>`${x.n}: ${x.ing}`),...(s.n?[`${s.n} cây nến`]:[]),...(s.w?['30 g socola tan chảy để viết chữ']:[])],st:[]});
+ const asm=['Cắt phẳng phần mặt phồng của các lớp cốt, quét siro lên từng lớp.','Chấm một ít kem lên đế để giữ bánh, đặt lớp dưới cùng vào giữa đế.'];
+ s.st.forEach((id,i)=>{const pos=i===0?' (dưới cùng)':i===s.st.length-1?' (trên cùng)':'';if(SPm[id])asm.push(`Lớp ${i+1}${pos}: ${SPm[id].lb.toLowerCase()}${i?', đặt lên và ấn nhẹ cho phẳng':''}.`);else{const x=FIm[id];asm.push(`Lớp ${i+1}${pos}: ${x.n.toLowerCase()}${x.dam?' — bắt một vòng bờ kem quanh mép trước rồi mới cho nhân vào giữa để nhân không tràn':', phết đều'}.`)}});
+ if(naked)asm.push('Gạt sạch phần kem, nhân trào ra ở thành bánh để lộ rõ từng lớp.');
+ else{asm.push('Phủ một lớp kem thật mỏng khắp bánh (crumb coat) để giữ vụn, làm lạnh 20–30 phút.');asm.push(fr.fin)}
+ asm.push(tira?'Làm lạnh ít nhất 4 giờ, tốt nhất qua đêm, cho cà phê và kem mascarpone quyện vào cốt.':'Làm lạnh ít nhất 1 giờ cho bánh đứng form.');
+ dec.forEach(x=>asm.push(`${x.n}: ${x.st}`));
+ if(s.w)asm.push(`Viết chữ “${s.w}”: cho socola tan chảy vào túi bắt kem, cắt đầu thật nhỏ, viết nhẹ tay lên mặt bánh.`);
+ if(s.n)asm.push(`Cắm ${s.n} cây nến ngay trước khi mang ra.`);
+ asm.push(`Bảo quản ngăn mát, ngon nhất trong 2 ngày. Lấy ra trước khi ăn 15–20 phút${fr.id==='sm'?', riêng kem bơ Thụy Sĩ cần 30–45 phút để mềm lại':''}.`);
+ const cook=Object.keys(fis).filter(id=>FIm[id].dam||id==='dd').map(id=>FIm[id].n.toLowerCase());
+ const plan=[`Hôm trước: nướng cốt, để nguội rồi bọc màng thực phẩm cất ngăn mát${cook.length?`; nấu sẵn ${cook.join(', ')} và để lạnh qua đêm`:''}.`,tira?'Tối hôm trước: lắp bánh và phủ kem, để lạnh qua đêm; hôm tặng chỉ cần rắc cacao, bắt bông kem rồi mang đi.':'Hôm tặng: đánh kem, lắp bánh, phủ kem, trang trí; để lạnh ít nhất 1 giờ trước khi mang đi.'];
+ const tools='khuôn tròn 18 cm, máy đánh trứng, rây, spatula, bàn xoay, túi bắt kem'+(s.d.includes('vien')?', đui sao 1M':'')+(s.d.includes('chan')?', đui sò 21':'');
+ return{title:s.to?`Bánh kem cho ${s.to}`:'Công thức chiếc bánh này',meta:[`Bánh tròn 18 cm · ${nSp} lớp cốt · ${nFi} lớp nhân · ${naked?'không phủ kem':'phủ '+fr.n.toLowerCase()}`,`Dụng cụ: ${tools}.`],plan,secs,asm}}
+const isDark=c=>{if(!c||c[0]!=='#')return false;const n=parseInt(c.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000<150};
+function recipeHTML(r,s){
+ const fr=FRm[s.f],fc=fcol(s);let rows='';
+ if(fr.id!=='no')rows+=`<i style="background:${fc};color:${isDark(fc)?'#fff':'#3b1d1b'};min-height:16px">kem phủ</i>`;
+ s.st.slice().reverse().forEach(id=>{const c=SPm[id]?SPm[id].c:FIm[id].c,hh=SPm[id]?30:Math.max(16,FIm[id].h*1.6);rows+=`<i style="background:${c};color:${isDark(c)?'#fff':'#3b1d1b'};height:${hh}px">${esc(lab(id).toLowerCase())}</i>`});
+ return`<div class="rhead"><div class="sect" aria-label="Mặt cắt bánh">${rows}</div><div>${r.meta.map(m=>`<p class="rmeta">${esc(m)}</p>`).join('')}<h3 style="margin-top:12px;font-size:20px">Kế hoạch hai ngày</h3><ul class="plan">${r.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`+
+ r.secs.map(x=>`<section class="rsec"><h3>${esc(x.h)}</h3>${x.meta?`<p class="rm">${esc(x.meta)}</p>`:''}<div class="cols"${x.st.length?'':' style="grid-template-columns:1fr"'}><ul class="ing">${x.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${x.st.length?`<ol class="stp">${x.st.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`:''}</div></section>`).join('')+
+ `<section class="rsec"><h3>Lắp và trang trí</h3><ol class="stp" style="margin-top:10px">${r.asm.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></section><p class="fine">Định lượng cho khuôn tròn 18 cm (7 inch). Mỗi lò một khác: luôn thử bằng que tre trước khi lấy bánh ra.</p>`}
+function recipeText(r){let t=`${r.title}\n${r.meta.join('\n')}\n\nKế hoạch\n${r.plan.map(p=>'- '+p).join('\n')}\n`;
+ for(const x of r.secs){t+=`\n${x.h}\n${x.meta?x.meta+'\n':''}${x.ing.map(i=>'- '+i).join('\n')}\n${x.st.map((i,k)=>`${k+1}. ${i}`).join('\n')}${x.st.length?'\n':''}`}
+ return t+`\nLắp và trang trí\n${r.asm.map((i,k)=>`${k+1}. ${i}`).join('\n')}\n`}
+
+/* ---------- Mã hoá link ---------- */
+const AL='0123456789abcdefghijklmnopqrstuv';
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='',v=0,n=0;for(const x of b){v=(v<<8)|x;n+=8;while(n>=5){s+=AL[(v>>>(n-5))&31];n-=5}v&=(1<<n)-1}if(n>0)s+=AL[(v<<(5-n))&31];return s}
+function dec(str){const b=[];let v=0,n=0;for(const ch of str){const i=AL.indexOf(ch);if(i<0)return null;v=(v<<5)|i;n+=5;if(n>=8){b.push((v>>>(n-8))&255);n-=8}v&=(1<<n)-1}try{return JSON.parse(new TextDecoder().decode(new Uint8Array(b)))}catch(e){return null}}
+const pack=s=>({st:s.st,f:s.f,t:s.t,d:s.d,n:s.n,w:s.w,s:s.s,k:s.k,to:s.to,fr:s.fr,no:s.no});
+function clean(o,allowEmpty){if(!o||typeof o!=='object')return null;const st=(Array.isArray(o.st)?o.st:[]).filter(id=>SPm[id]||FIm[id]).slice(0,9);if(!st.length&&!allowEmpty)return null;
+ return{st,f:FRm[o.f]?o.f:'kt',t:TIm[o.t]?o.t:'tr',d:(Array.isArray(o.d)?o.d:[]).filter((id,i,a)=>DEm[id]&&a.indexOf(id)===i),n:Math.max(0,Math.min(9,o.n|0)),w:String(o.w||'').slice(0,18),s:STm[o.s]?o.s:'su',k:DRm[o.k]?o.k:'0',to:String(o.to||'').slice(0,30),fr:String(o.fr||'').slice(0,30),no:String(o.no||'').slice(0,120)}}
+
+/* ---------- Ứng dụng ---------- */
+const DK='banhkem-draft-v1';
+let S=null,justMade='';const ui={ins:false};
+const G={s:null,cut:0,ins:false,blown:false,sip:0,smoke:false,code:''};
+let framed=true;try{framed=window.top!==window.self}catch(e){}
+let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+const tile=(a,v,sw,n,note)=>`<button type="button" class="tile" data-a="${a}" data-v="${v}"${a==='add'?'':' aria-pressed="false"'}>${sw}<b>${n}</b>${note?`<small>${note}</small>`:''}</button>`;
+function decoIcon(id){const pk='#f4a6b8';switch(id){
+ case'drip':return`<path d="M-17 -24H17V-15c0 5 -4 5 -4 0v-1c0 10 -6 10 -6 0v-1c0 4 -4 4 -4 0v-1c0 13 -6 13 -6 0v-1c0 5 -4 5 -4 0v-1c0 8 -5 8 -5 0Z" fill="${DRIP}"/>`;
+ case'vien':return rosette(-11,0,pk)+rosette(0,-2,pk)+rosette(11,0,pk);
+ case'chan':return shell(-12,-4,pk)+shell(0,-4,pk)+shell(12,-4,pk);
+ case'dau':return straw(0,2);case'che':return cherry(-2,2);
+ case'vqd':return blue(-6,2)+blue(5,2)+blue(0,-4);
+ case'bh':return mint(-3,2,-25)+mint(3,2,25);
+ case'com':{const r=rng(4);let g='';for(let i=0;i<14;i++)g+=spr(-15+r()*30,-22+r()*20,r()*180,SPR[i%5]);return g}
+ case'vang':{const r=rng(8);return gold(-7,-12,r)+gold(6,-6,r)+gold(2,-18,r)}
+ case'mac':return macaron(0,4,pk)}return''}
+function buildStatic(){defs();
+ $('presets').innerHTML=PRE.map((p,i)=>`<button type="button" class="chip" data-a="preset" data-v="${i}">${p.nm}</button>`).join('');
+ $('spT').innerHTML=SP.map(x=>tile('add',x.id,`<i class="sw sp" style="--c:${x.c};--d:${x.d}"></i>`,x.n,x.note)).join('');
+ $('fiT').innerHTML=FI.filter(x=>!x.hide).map(x=>tile('add',x.id,`<i class="sw${x.b?' bits':''}" style="--c:${x.c};--b:${x.b||'transparent'}"></i>`,x.n,x.note)).join('');
+ $('frT').innerHTML=FR.map(x=>tile('frost',x.id,x.c?`<i class="sw dot" style="--c:${x.c}"></i>`:'<i class="sw dot none"></i>',x.n,x.note)).join('');
+ $('tiT').innerHTML=TI.map(x=>`<button type="button" class="swb" data-a="tint" data-v="${x.id}" style="--c:${x.c||'#fffdf8'}" aria-pressed="false"><i></i>${x.n}</button>`).join('');
+ $('deT').innerHTML=DE.filter(x=>!x.hide).map(x=>tile('decor',x.id,`<svg class="ic" viewBox="-20 -28 40 32" aria-hidden="true">${decoIcon(x.id)}</svg>`,x.n,'')).join('');
+ $('stT').innerHTML=STD.map(x=>tile('stand',x.id,`<svg class="ic wide" viewBox="62 262 336 118" aria-hidden="true">${standSvg(x.id,230,x.id==='ch'?262:300,118)}</svg>`,x.n,'')).join('');
+ $('drT').innerHTML=DR.map(x=>tile('drink',x.id,x.id==='0'?'<svg class="ic" viewBox="0 0 40 30" aria-hidden="true"><path d="M12 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4"/></svg>':`<svg class="ic" viewBox="378 226 76 130" aria-hidden="true">${drinkSvg(x.id,416,350,0)}</svg>`,x.n,'')).join('');
+ paintSound()}
+function fillInputs(){$('toName').value=S.to;$('fromName').value=S.fr;$('noteT').value=S.no;$('cakeText').value=S.w;$('noteC').textContent=`${S.no.length}/120`}
+function sumText(s){const inner=s.st.slice().reverse().map(id=>lab(id).toLowerCase()).join(', ');if(!inner)return'Chưa có lớp nào. Chạm vào một loại cốt bánh để đặt lớp đầu tiên.';
+ const fr=FRm[s.f],tn=TIm[s.t],dd=s.d.map(id=>DEm[id].n.toLowerCase());if(s.n)dd.push(`${s.n} cây nến`);if(s.w)dd.push(`chữ “${s.w}”`);
+ let t=`Trong bánh: ${inner}. Phủ: ${fr.id==='no'?'không phủ, để lộ cốt':fr.n.toLowerCase()+(fr.tint&&tn.c?' '+tn.n.toLowerCase():'')}.`;if(dd.length)t+=` Trên mặt: ${dd.join(', ')}.`;if(s.k!=='0')t+=` Kèm: ${DRm[s.k].n.toLowerCase()}.`;return t}
+function press(a,fn){document.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.setAttribute('aria-pressed',String(fn(b.dataset.v))))}
+function draw(o){$('scene').innerHTML=scene(S,{key:'m',inside:ui.ins,act:'inside',card:(S.to||S.no)?(S.to||'bạn'):'',...o})}
+function save(){try{localStorage.setItem(DK,JSON.stringify(pack(S)))}catch(e){}}
+function sync(o){
+ const nSp=S.st.filter(id=>SPm[id]).length,nFi=S.st.length-nSp,fr=FRm[S.f],tn=TIm[S.t];
+ $('stackL').innerHTML=S.st.length?S.st.map((id,i)=>[id,i]).reverse().map(([id,i])=>{const x=SPm[id]||FIm[id];return`<li><i class="sw${SPm[id]?' sp':''}" style="--c:${x.c};--d:${x.d||'transparent'}"></i><span>${lab(id)}</span><button type="button" class="x" data-a="rm" data-v="${i}" aria-label="Bỏ lớp ${lab(id)}">×</button></li>`}).join(''):'<li class="empty">Chưa có lớp nào. Chạm vào một loại cốt bánh ở trên để đặt lớp đầu tiên.</li>';
+ press('frost',v=>v===S.f);press('tint',v=>v===S.t);press('decor',v=>S.d.includes(v));press('stand',v=>v===S.s);press('drink',v=>v===S.k);
+ document.querySelectorAll('[data-a="tint"]').forEach(b=>b.disabled=!fr.tint);
+ $('candN').textContent=S.n;
+ $('sum1').textContent=S.st.length?`${nSp} cốt · ${nFi} nhân`:'chưa có gì';
+ $('sum2').textContent=fr.n+(fr.tint&&tn.c?' · '+tn.n.toLowerCase():'');
+ const dc=S.d.length+(S.n?1:0)+(S.w?1:0);$('sum3').textContent=dc?`${dc} thứ`:'chưa có';
+ $('sum4').textContent=STm[S.s].n;
+ $('sum5').textContent=S.to?'cho '+S.to:'';
+ const cm=S.st.reduce((a,id)=>a+(SPm[id]?2.4:FIm[id].cm),0)+(fr.id==='no'?0:.6);
+ $('info').textContent=nSp?`${S.st.length} lớp · cao khoảng ${num(Math.round(cm*2)/2)} cm`:'Thêm ít nhất một lớp cốt để gói bánh';
+ $('makeBtn').disabled=!nSp;
+ $('cap').textContent=ui.ins&&S.st.length?'Bên trong, từ trên xuống: '+S.st.slice().reverse().map(id=>lab(id).toLowerCase()).join(', ')+'.':sumText(S);
+ $('insBtn').textContent=ui.ins?'đóng lại':'nhìn bên trong';
+ draw(o||{});save()}
+function curInner(s){return s.st.slice().reverse().map(id=>lab(id).toLowerCase()).join(', ')}
+function drawGift(){const s=G.s;
+ $('gscene').innerHTML=scene(s,{key:'g',gift:1,act:G.ins?'g-inside':G.cut<4?'g-cut':'',cut:G.cut,inside:G.ins,blown:G.blown,smoke:G.smoke,sip:G.sip,card:s.to||'bạn'});G.smoke=false;
+ const to=s.to||'bạn';
+ $('gcap').textContent=G.ins?`bên trong: ${curInner(s)}`:`cho ${to}${s.fr?`, từ ${s.fr}`:''}. `+(G.cut>=4?'nửa còn lại để dành nhé':'chạm vào bánh để cắt một miếng');
+ const L=[['g-card','đọc thiệp']];
+ if(G.ins)L.push(['g-recipe','xem công thức'],['g-inside','đóng lại']);
+ else{L.push(['g-inside','nhìn bên trong']);if(G.cut<4)L.push(['g-cut','cắt giúp tôi một miếng']);if(s.n)L.push(G.blown?['g-light','thắp lại nến']:['g-blow','thổi nến'],['g-song','hát chúc mừng']);if(s.k!=='0'&&G.sip<3)L.push(['g-sip','uống một ngụm']);L.push(['g-recipe','xem công thức'])}
+ $('glinks').innerHTML=L.map(([a,t])=>`<button type="button" data-a="${a}">${t}</button>`).join('')}
+function showGift(s,code){Object.assign(G,{s,cut:0,ins:false,blown:false,sip:0,smoke:false,code});
+ $('maker').hidden=true;$('gift').hidden=false;document.title=`${s.fr||'Ai đó'} làm cho bạn một chiếc bánh kem`;
+ let made=justMade===code;try{made=made||sessionStorage.getItem('banhkem-made')===code}catch(e){}
+ $('made').hidden=!made;
+ $('madeTxt').textContent=framed?'Để gửi: bấm Chia sẻ rồi Copy link của trang này, đường link đã kèm sẵn chiếc bánh. Nhớ cho người nhận quyền xem trang.':'Chép đường link của trang này và gửi cho người nhận.';
+ $('copyLink').textContent=framed?'Chép mã bánh':'Chép link';
+ drawGift();scrollTo(0,0)}
+function showMaker(){$('gift').hidden=true;$('maker').hidden=false;document.title='Làm bánh kem tặng bạn';sync()}
+function route(){for(const d of document.querySelectorAll('dialog[open]'))d.close();const h=location.hash.slice(1);if(h.startsWith('banh-')){const g=clean(dec(h.slice(5)));if(g){showGift(g,h);return}}showMaker()}
+async function copy(text,btn,ok){try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent=ok;setTimeout(()=>btn.textContent=o,1600)}catch(e){toast('Trình duyệt chặn việc chép. Hãy bôi đen và chép thủ công.')}}
+let curRec=null;
+function openRecipe(s){if(!s.st.length){toast('Xếp ít nhất một lớp để có công thức.');return}curRec=recipeData(s);$('rT').textContent=curRec.title;$('rBody').innerHTML=recipeHTML(curRec,s);$('recD').showModal();$('recD').scrollTop=0}
+function setBook(o){$('bkw').classList.toggle('open',o);$('cIn').setAttribute('aria-hidden',String(!o));$('cardBtn').textContent=o?'gấp thiệp lại':'mở thiệp';$('cCov').setAttribute('aria-label',o?'Gấp thiệp lại':'Mở thiệp')}
+function openCard(){const s=G.s,to=s.to||'bạn';$('cTo').textContent=(s.to||'Bạn')+',';$('cNote').textContent=s.no||'Chúc bạn ăn ngon miệng.';$('cFrom').textContent='— '+(s.fr||'một người bạn');
+ $('cCover').textContent='cho '+to;$('cMini').innerHTML=scene({...s,k:'0'},{key:'c'});$('cLeft').textContent=(s.fr?s.fr+' làm':'làm')+' riêng cho '+to;
+ setBook(false);$('bkw').style.animation='none';$('bkw').offsetWidth;$('bkw').style.animation='';$('cardD').showModal()}
+const CUT=['Miếng đầu tiên, mời bạn.','Thêm một miếng nữa.','Miếng thứ ba rồi đó.','Nửa còn lại cất tủ lạnh nhé.'];
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+ switch(a){
+ case'preset':{const p=PRE[+v];Object.assign(S,{st:[...p.st],f:p.f,t:p.t,d:[...p.d],n:p.n,w:p.w,s:p.s,k:p.k});$('cakeText').value=S.w;ui.ins=false;SND.add();sync({bump:1});toast(`Mẫu “${p.nm}” đã lên bàn.`);break}
+ case'add':if(S.st.length>=9){toast('Bánh đã đủ 9 lớp. Bỏ bớt một lớp để thêm.');break}S.st.push(v);ui.ins=false;SND.add();sync({fresh:1,bump:1});break;
+ case'undo':S.st.pop();sync({bump:1});break;
+ case'clear':S.st=[];ui.ins=false;sync();break;
+ case'rm':S.st.splice(+v,1);sync({bump:1});break;
+ case'frost':S.f=v;SND.add();sync({bump:1});break;
+ case'tint':S.t=v;sync();break;
+ case'decor':{const i=S.d.indexOf(v);i<0?S.d.push(v):S.d.splice(i,1);SND.add();sync();break}
+ case'cand':S.n=Math.max(0,Math.min(9,S.n+(+v)));if(+v>0)SND.add();sync();break;
+ case'stand':S.s=v;sync();break;
+ case'drink':S.k=v;sync();break;
+ case'inside':if(!S.st.length)break;ui.ins=!ui.ins;if(ui.ins)SND.cut();sync();break;
+ case'recipe':openRecipe(S);break;
+ case'make':{if(!S.st.some(id=>SPm[id])){toast('Thêm ít nhất một lớp cốt bánh trước đã.');break}const code='banh-'+enc(pack(S));justMade=code;try{sessionStorage.setItem('banhkem-made',code)}catch(e){}location.hash=code;break}
+ case'sound':sound=!sound;try{localStorage.setItem('banhkem-sound',sound?'1':'0')}catch(e){}paintSound();break;
+ case'g-card':openCard();break;
+ case'open-card':{const o=!$('bkw').classList.contains('open');setBook(o);noise(.45,3400,1300,.1);break}
+ case'close-card':$('cardD').close();break;
+ case'g-recipe':openRecipe(G.s);break;
+ case'close-rec':$('recD').close();break;
+ case'copy-rec':if(curRec)copy(recipeText(curRec),b,'Đã chép');break;
+ case'g-inside':G.ins=!G.ins;if(G.ins)SND.cut();drawGift();break;
+ case'g-cut':if(G.ins){G.ins=false}if(G.cut>=4){toast(CUT[3]);break}G.cut++;SND.cut();toast(CUT[G.cut-1]);drawGift();break;
+ case'g-blow':G.blown=true;G.smoke=true;SND.blow();toast('Phù! Điều ước đã được gửi đi.');drawGift();break;
+ case'g-light':G.blown=false;SND.add();drawGift();break;
+ case'g-song':SND.song();toast(sound?'Chúc mừng sinh nhật…':'Bật âm thanh ở góc trên để nghe hát.');break;
+ case'g-sip':if(G.sip>=3)break;G.sip++;SND.sip();toast([`Một ngụm ${DRm[G.s.k].n.toLowerCase()}.`,'Thêm ngụm nữa.','Hết sạch rồi.'][G.sip-1]);drawGift();break;
+ case'again':location.hash='lam-banh';break;
+ case'edit':S={...G.s,st:[...G.s.st],d:[...G.s.d]};fillInputs();ui.ins=false;location.hash='lam-banh';break;
+ case'copylink':copy(framed?'#'+G.code:location.href,b,'Đã chép');break;
+ case'close-made':$('made').hidden=true;break;
+ }});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+const inp=(id,k,max)=>$(id).addEventListener('input',e=>{S[k]=e.target.value.slice(0,max);if(id==='noteT')$('noteC').textContent=`${S.no.length}/120`;sync()});
+inp('toName','to',30);inp('fromName','fr',30);inp('noteT','no',120);inp('cakeText','w',18);
+addEventListener('hashchange',route);
+
+function start(d){d=d||{};let s=d.S?clean(d.S,true):null;
+ if(!s){try{s=clean(JSON.parse(localStorage.getItem(DK)),true)}catch(e){}}
+ S=s||{...PRE[0],st:[...PRE[0].st],d:[...PRE[0].d],n:3,to:'',fr:'',no:''};
+ if(d.ui)ui.ins=!!d.ui.ins;
+ buildStatic();fillInputs();route();
+ window.claude?.hot?.snapshot?.(()=>({S:pack(S),ui:{ins:ui.ins}}))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
